@@ -1,6 +1,6 @@
 # Optionen
 
-Für die Integration einer Suche in eine Hugo-Website stehen verschiedene Möglichkeiten zur Verfügung. Bereits auf der Hugo-Website werden Beispiele genannt (https://gohugo.io/tools/search/). Die Lösungen basieren auf der Erstellung eines Index der statischen Hugo-Seiten mit Tools wie Grunt oder Gulp. Auch auf ein npm-Script namens hugo-lunr (https://www.npmjs.com/package/hugo-lunr) wird verwiesen. 
+Für die Integration einer Suche in eine Hugo-Website stehen verschiedene Möglichkeiten zur Verfügung. Bereits auf der Hugo-Website werden Beispiele genannt (https://gohugo.io/tools/search/). Die Lösungen basieren auf der Erstellung eines Index der statischen Hugo-Seiten mit Tools wie Grunt oder Gulp. Auch auf ein npm-Script namens hugo-lunr (https://www.npmjs.com/package/hugo-lunr) wird verwiesen. Als weitere Möglichkeiten werden Fuse.js (http://fusejs.io/) und Algolia (https://www.algolia.com/) genannt. 
 
 # Lösung
 
@@ -27,3 +27,20 @@ Die Suchfunktion selber wird im Beispiel mit lunr.js (https://lunrjs.com) durchg
 
 In der `search.html` ist die Suchmaske selbst definiert sowie eine Liste für die Darstellung der Suchergebnisse definiert. Die Suchergebnisse selbst werden in der `main.js`-Datei im Ordner `static/js` aus der `index.json` zusammengestellt. Der Code dafür stammt aus dem Github Gist, das auf der Hugo-Webseite verlinkt wurde (https://gist.github.com/sebz/efddfc8fdcb6b480f567). 
 
+# Abwägung
+
+**Vorteile der Lösung**
+
+Die Vorteile dieser Lösung bestehen darin, dass kein zusätzliches Grunt, Gulp oder NPM-Script notwendig ist. Teilweise wurden dabei auch Bilder in base64 indexiert, nach denen definitiv keiner suchen würde. Dennoch ist die aktuell generierte `index.json` 1.4MB groß und kostet wertvolle Übertragungskapazität. Man kann hier mit Caching versuchen Abhilfe zu schaffen, doch bei einer erneuten Aktualisierung der Seite müsste vom Browser eine neue index.json heruntergeladen werden. Bei viel Inhalt und einer sehr großen Webseite könnte diese Datei unter Umständen mehrere MB groß sein. Ohne Index der Seite ist es jedoch nicht möglich eine Suche durchzuführen. 
+
+**Fuse.js**
+
+Bei fuse.js handelt es sich um ein ähnliches Tool wie lunr. Die Implementierung mit lunr erschien etwas einfacher für den Prototyp. Fuse.js hätte ebenso, äquivalent zu lunr, verwendet werden können.
+
+**Google**
+
+Bei der Implementierung einer externen Suche, z.B. mit Google, würde man von Google alle Seiten indexieren lassen und hätte zwar weniger zu übertragende Daten, aber man müsste bezüglich des Datenschutzes aufpassen. Dazu kommt, dass Google oft Werbeanzeigen in den Suchergebnissen anzeigt, die potenzielle Besucher der Webseite, auf der die Suche eingebunden ist, verwirren oder zu der entsprechenden Werbung leiten könnte. 
+
+**Algolia**
+
+Die kommerzielle Variante mit Algolia wurde erst gar nicht versucht zu implementieren, da die bereitgestellten Funktionalitäten als nicht benötigt erachtet wurden. 
