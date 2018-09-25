@@ -1,3 +1,7 @@
+# Abstract
+
+In diesem Wiki werden Optionen für die Integration einer clientseitigen Suchfunktion in die MI Website 2018 beschrieben und diskutiert, welche der Optionen dafür infrage kommen. Die Website wird durch einen Static Page Generator (Hugo) erstellt. In diesem Fall wurde als Lösung das Framework hugo-lunr verwendet. 
+
 # Optionen
 
 Für die Integration einer Suche in eine Hugo-Website stehen verschiedene Möglichkeiten zur Verfügung. Bereits auf der Hugo-Website werden Beispiele genannt (https://gohugo.io/tools/search/). Die Lösungen basieren auf der Erstellung eines Index der statischen Hugo-Seiten mit Tools wie Grunt oder Gulp. Auch auf ein npm-Script namens hugo-lunr (https://www.npmjs.com/package/hugo-lunr) wird verwiesen. Als weitere Möglichkeiten werden Fuse.js (http://fusejs.io/) und Algolia (https://www.algolia.com/) genannt. 
