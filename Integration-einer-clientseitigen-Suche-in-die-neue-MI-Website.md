@@ -4,24 +4,26 @@ Für die Integration einer Suche in eine Hugo-Website stehen verschiedene Mögli
 
 # Lösung
 
-Hugo bietet aber auch eine einfachere Möglichkeit. Diese besteht darin, die Output-Formate in der `config.toml` z.B. um JSON zu ergänzen. Somit ist es möglich, alle Seiten ohne zusätzliche Tools in einer JSON-Datei gesammelt zu indexieren und dabei bestimmte Felder oder Seiten auszuschließen. 
+In Hugo lässt sich eine Suchfunktion relativ einfach implementieren. Dazu müssen zunächst die Output-Formate in der `config.toml` z.B. um JSON ergänzt werden. Somit ist es möglich, alle Seiten ohne zusätzliche Tools in einer JSON-Datei gesammelt zu indexieren und dabei bestimmte Felder oder Seiten auszuschließen. Dadurch ist es nicht notwendig, den Index mit Grunt oder Gulp zu generieren.
 
-Dazu wird die Datei `index.json` im Ordner `layouts/_default` mit folgendem Inhalt definiert: 
+Um die Indexierung anzustoßen, wird die Datei `index.json` im Ordner `layouts/_default` mit folgendem Inhalt definiert: 
 
 > {{- $.Scratch.Add "index" slice -}}
 
-Fügt folgende Werte zu der Datei `index` hinzu:
+Bedeutung: "Füge folgende Werte zu der Datei `index` hinzu:". Scratch ist bei Hugo das Page-Objekt.
 
 > {{- range where .Site.Pages "Type" "not in"  (slice "json") -}}
 
-Alle Seiten, die nicht den Typ `JSON` haben, da wir mit den JSON-Varianten der Seiten im Script arbeiten. 
+Alle Seiten, die nicht den Typ `JSON` haben (da wir mit den JSON-Varianten der Seiten im Script arbeiten)
 
 > {{- $.Scratch.Add "index" (dict "uri" .Permalink "title" .Title "content" .Plain "kuerzel" .Params.kuerzel "sprache" .Params.sprache) -}}
 
-Elemente, die der Datei `index` hinzugefügt sollen. Später wichtig für die Suche nach entsprechenden Stichwörtern
+Elemente, die der Datei `index` hinzugefügt sollen. Später wichtig für die Suche nach entsprechenden Stichwörtern (z.B. Kürzel von Modulen mit `.Params.kuerzel`)
 
 > {{- end -}}
 > {{- $.Scratch.Get "index" | jsonify -}}
+
+`jsonify`: Enkodiere das gegebene Objekt in `JSON`
 
 Die Suchfunktion selber wird im Beispiel mit lunr.js (https://lunrjs.com) durchgeführt. Dazu muss die Script-Bibliothek eingebunden werden und eine Seite für die Suche erstellt werden. Die Seite wurde erstellt unter `content/search/_index.md`, wobei der Inhalt der Seite unter `layouts/_default/search.html` definiert wurde. 
 
